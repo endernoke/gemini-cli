@@ -42,4 +42,17 @@ describe('InfoMessage', () => {
     expect(output).toMatchSnapshot();
     unmount();
   });
+
+  it('renders long messages without truncation', async () => {
+    const message = 'abcdefghijklmnopqrstuvwxyz';
+    const { lastFrame, waitUntilReady, unmount } = render(
+      <InfoMessage text={message} />,
+      10,
+    );
+    await waitUntilReady();
+    const output = lastFrame();
+
+    expect(output.replace(/\s/g, '')).toContain(message);
+    unmount();
+  });
 });
